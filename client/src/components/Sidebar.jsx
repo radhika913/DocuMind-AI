@@ -1,12 +1,14 @@
+import { NavLink } from 'react-router-dom'
+
 const navItems = [
-  { id: 'dashboard', label: 'Dashboard', icon: '📊' },
-  { id: 'documents', label: 'My Documents', icon: '📄' },
-  { id: 'assistant', label: 'AI Assistant', icon: '🤖' },
-  { id: 'summaries', label: 'Summaries', icon: '📝' },
-  { id: 'settings', label: 'Settings', icon: '⚙️' },
+  { path: '/', label: 'Dashboard', icon: '📊', end: true },
+  { path: '/documents', label: 'My Documents', icon: '📄' },
+  { path: '/assistant', label: 'AI Assistant', icon: '🤖' },
+  { path: '/summaries', label: 'Summaries', icon: '📝' },
+  { path: '/settings', label: 'Settings', icon: '⚙️' },
 ]
 
-function Sidebar({ activeItem, onNavigate, isOpen, onClose }) {
+function Sidebar({ isOpen, onClose }) {
   return (
     <>
       {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
@@ -19,25 +21,25 @@ function Sidebar({ activeItem, onNavigate, isOpen, onClose }) {
         <nav className="sidebar__nav">
           <ul>
             {navItems.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  className={`sidebar__link ${activeItem === item.id ? 'sidebar__link--active' : ''}`}
-                  onClick={() => {
-                    onNavigate(item.id)
-                    onClose()
-                  }}
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`
+                  }
+                  onClick={onClose}
                 >
                   <span className="sidebar__icon">{item.icon}</span>
                   {item.label}
-                </button>
+                </NavLink>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="sidebar__footer">
-          <p>AI Document Management</p>
+          <p>Vectorless RAG · PageIndex</p>
         </div>
       </aside>
     </>
